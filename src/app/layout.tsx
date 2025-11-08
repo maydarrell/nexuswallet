@@ -1,0 +1,61 @@
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+import { Toaster } from "@/components/ui/toaster";
+import { ThemeProvider } from "@/components/theme-provider";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "Nexus Wallet - Global Payments Revolution",
+  description: "The next generation of global payments built on Interledger. Connect the financial world in one seamless, instant experience.",
+  keywords: ["Nexus Wallet", "Interledger", "Global Payments", "Cryptocurrency", "DeFi", "Fintech", "Cross-border payments"],
+  authors: [{ name: "Nexus Team" }],
+  icons: {
+    icon: "/favicon.ico",
+  },
+  openGraph: {
+    title: "Nexus Wallet - Global Payments Revolution",
+    description: "Next generation global payments built on Interledger protocol",
+    url: "https://nexus-wallet.global",
+    siteName: "Nexus Wallet",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Nexus Wallet",
+    description: "Global payments revolution powered by Interledger",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem
+          disableTransitionOnChange
+        >
+          {children}
+          <Toaster />
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}
